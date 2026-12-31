@@ -1,7 +1,11 @@
 import { notFound } from "next/navigation";
 import { PackageDetail } from "@/components/packages/package-detail";
 
-const API_URL = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000").replace(/\/$/, "");
+const API_URL = (
+  process.env.API_PROXY_URL ??
+  process.env.NEXT_PUBLIC_API_URL ??
+  "http://localhost:5000"
+).replace(/\/$/, "");
 
 export const dynamic = "force-dynamic";
 
