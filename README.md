@@ -5,7 +5,7 @@
 - **Live site:** https://caterpro-client-topaz.vercel.app
 - **Client repository:** https://github.com/muhebanam/caterpro-client
 - **Server repository:** https://github.com/muhebanam/caterpro-server
-- **API base URL:** https://caterpro-api-seven.vercel.app (proxied through the site origin at `/api`)
+- **API base URL:** https://caterpro-api-prdb.onrender.com (proxied through the site origin at `/api`)
 
 ---
 
@@ -178,14 +178,14 @@ src/
 
 ## Deployment (Vercel)
 
-This project is live at https://caterpro-client-topaz.vercel.app with the API at https://caterpro-api-seven.vercel.app.
+This project is live at https://caterpro-client-topaz.vercel.app with the API at https://caterpro-api-prdb.onrender.com.
 
 1. Push this repository to GitHub.
 2. Import it in Vercel, framework preset **Next.js**.
 3. Add environment variables:
    - `NEXT_PUBLIC_API_URL` → the site origin (e.g. `https://caterpro-client-topaz.vercel.app`)
    - `NEXT_PUBLIC_SITE_URL` → the site origin
-   - `API_PROXY_URL` → the API origin (e.g. `https://caterpro-api-seven.vercel.app`)
+   - `API_PROXY_URL` → the API origin (e.g. `https://caterpro-api-prdb.onrender.com`)
 4. Deploy, then set `CLIENT_URL` on the API to the Vercel domain and redeploy the API.
 5. Add the Vercel domain to Google OAuth authorised origins if Google login is enabled.
 
