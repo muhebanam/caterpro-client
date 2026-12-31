@@ -1,0 +1,186 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ring-clay: 193 80 46;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-cream text-ink font-sans antialiased;
+    background-image: radial-gradient(rgba(28, 26, 23, 0.045) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  ::selection {
+    background: #e8a33d;
+    color: #1c1a17;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display text-ink;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid #c1502e;
+    outline-offset: 3px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #d8c9b4;
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-6 lg:px-8;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.28em] text-clay-600;
+  }
+
+  .eyebrow::before {
+    content: "";
+    @apply h-px w-8 bg-clay-500;
+  }
+
+  .display-hero {
+    @apply font-display text-[2.6rem] leading-[1.02] tracking-[-0.02em] sm:text-6xl lg:text-[4.2rem];
+  }
+
+  .display-section {
+    @apply font-display text-3xl leading-[1.08] tracking-[-0.01em] sm:text-4xl lg:text-[2.9rem];
+  }
+
+  .card-surface {
+    @apply rounded-xl2 border border-ink/10 bg-cream-card shadow-soft;
+  }
+
+  .btn-clay {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-clay-500 px-6 py-3 text-sm font-semibold text-cream transition hover:bg-clay-600 hover:shadow-lift active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-ink {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-semibold text-cream transition hover:bg-ink-soft active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-ink/20 bg-transparent px-6 py-3 text-sm font-semibold text-ink transition hover:border-ink hover:bg-ink hover:text-cream active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-quiet {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-4 py-2 text-sm font-semibold text-ink-muted transition hover:bg-cream-deep hover:text-ink;
+  }
+
+  .field-label {
+    @apply mb-1.5 block text-xs font-semibold uppercase tracking-[0.14em] text-ink-muted;
+  }
+
+  .field-input {
+    @apply w-full rounded-xl border border-ink/15 bg-cream-card px-4 py-3 text-sm text-ink outline-none transition placeholder:text-ink-muted/60 focus:border-clay-500 focus:ring-2 focus:ring-clay-500/20;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-ink/10 bg-cream-card px-3 py-1.5 text-xs font-medium text-ink-soft;
+  }
+
+  .arch {
+    border-radius: 999px 999px 26px 26px;
+    overflow: hidden;
+  }
+
+  .ticket {
+    position: relative;
+    background: #fffcf6;
+    border: 1px solid rgba(28, 26, 23, 0.12);
+    border-radius: 18px;
+  }
+
+  .ticket::before,
+  .ticket::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 18px;
+    height: 18px;
+    border-radius: 999px;
+    background: #fbf6ee;
+    border: 1px solid rgba(28, 26, 23, 0.12);
+    transform: translateY(-50%);
+  }
+  .ticket::before {
+    left: -10px;
+  }
+  .ticket::after {
+    right: -10px;
+  }
+
+  .rule-dashed {
+    background-image: linear-gradient(to right, rgba(28, 26, 23, 0.22) 50%, transparent 0);
+    background-size: 10px 1px;
+    background-repeat: repeat-x;
+  }
+
+  .stamp {
+    @apply inline-flex -rotate-3 items-center gap-1 rounded-md border border-clay-500/40 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.2em] text-clay-600;
+  }
+
+  .table-shell {
+    @apply w-full overflow-x-auto rounded-xl2 border border-ink/10 bg-cream-card;
+  }
+
+  .table-shell table {
+    @apply w-full min-w-[720px] text-left text-sm;
+  }
+
+  .table-shell thead th {
+    @apply whitespace-nowrap border-b border-ink/10 px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-muted;
+  }
+
+  .table-shell tbody td {
+    @apply border-b border-ink/5 px-4 py-3 align-middle text-ink-soft;
+  }
+
+  .table-shell tbody tr:hover {
+    @apply bg-cream/70;
+  }
+
+  .skeleton {
+    @apply animate-pulse rounded-lg bg-ink/10;
+  }
+
+  .nav-link {
+    @apply relative text-sm font-medium text-ink-soft transition hover:text-clay-600;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
