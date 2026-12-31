@@ -2,10 +2,10 @@
 
 > A catering marketplace for Bangladesh: verified partners, fixed per-person pricing, full menus, and payment only after the event is served.
 
-- **Live site:** `https://caterpro-client.vercel.app` ← replace with your deployed Vercel URL
+- **Live site:** https://caterpro-client-topaz.vercel.app
 - **Client repository:** https://github.com/muhebanam/caterpro-client
 - **Server repository:** https://github.com/muhebanam/caterpro-server
-- **API base URL:** `https://caterpro-api.onrender.com` ← replace with your deployed Render URL
+- **API base URL:** https://caterpro-api-seven.vercel.app (proxied through the site origin at `/api`)
 
 ---
 
@@ -178,13 +178,22 @@ src/
 
 ## Deployment (Vercel)
 
+This project is live at https://caterpro-client-topaz.vercel.app with the API at https://caterpro-api-seven.vercel.app.
+
 1. Push this repository to GitHub.
 2. Import it in Vercel, framework preset **Next.js**.
 3. Add environment variables:
-   - `NEXT_PUBLIC_API_URL` → deployed API URL (e.g. `https://caterpro-api.onrender.com`)
-   - `NEXT_PUBLIC_SITE_URL` → deployed client URL
-4. Deploy, then update `CLIENT_URL` on the API to the Vercel domain and restart the API.
+   - `NEXT_PUBLIC_API_URL` → the site origin (e.g. `https://caterpro-client-topaz.vercel.app`)
+   - `NEXT_PUBLIC_SITE_URL` → the site origin
+   - `API_PROXY_URL` → the API origin (e.g. `https://caterpro-api-seven.vercel.app`)
+4. Deploy, then set `CLIENT_URL` on the API to the Vercel domain and redeploy the API.
 5. Add the Vercel domain to Google OAuth authorised origins if Google login is enabled.
+
+### Why `API_PROXY_URL` and same-origin requests
+
+`next.config.ts` rewrites `/api/:path*` to the API origin. The browser therefore calls the **same origin** as the site, so BetterAuth's `SameSite=None` session cookie is first-party and works in browsers that block third-party cookies. `NEXT_PUBLIC_API_URL` points at the site origin; `API_PROXY_URL` is only used server-side by the rewrite and by server components.
+
+Local development skips the proxy: `NEXT_PUBLIC_API_URL=http://localhost:5000` is called directly.
 
 Full step-by-step (API + Atlas + gateway + AI keys) is in the repository root `docs/DEPLOYMENT.md`.
 
