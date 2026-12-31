@@ -3,8 +3,8 @@
 > A catering marketplace for Bangladesh: verified partners, fixed per-person pricing, full menus, and payment only after the event is served.
 
 - **Live site:** `https://caterpro-client.vercel.app` ← replace with your deployed Vercel URL
-- **Client repository:** this repo
-- **Server repository:** `https://github.com/<your-username>/caterpro-server` ← add after pushing
+- **Client repository:** https://github.com/muhebanam/caterpro-client
+- **Server repository:** https://github.com/muhebanam/caterpro-server
 - **API base URL:** `https://caterpro-api.onrender.com` ← replace with your deployed Render URL
 
 ---
