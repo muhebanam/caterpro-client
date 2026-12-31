@@ -1,9 +1,24 @@
-"use client";
-
-import { useParams } from "next/navigation";
+import { notFound } from "next/navigation";
 import { PackageDetail } from "@/components/packages/package-detail";
 
-export default function PackageDetailPage() {
-  const params = useParams<{ id: string }>();
-  return <PackageDetail id={String(params.id)} />;
+const API_URL = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000").replace(/\/$/, "");
+
+export const dynamic = "force-dynamic";
+
+export default async function PackageDetailPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+
+  let missing = false;
+  try {
+    const response = await fetch(`${API_URL}/api/packages/${encodeURIComponent(id)}`, {
+      cache: "no-store",
+    });
+    missing = response.status === 404;
+  } catch {
+    // If the API is unreachable the client component renders its own error state.
+  }
+
+  if (missing) notFound();
+
+  return <PackageDetail id={id} />;
 }
